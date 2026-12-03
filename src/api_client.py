@@ -1,11 +1,3 @@
-"""Stage 1 - collect daily OHLCV data from the Financial Modeling Prep (FMP) API.
-
-Endpoint : GET {FMP_BASE_URL}/historical-price-eod/full
-Params   : symbol, from (YYYY-MM-DD), to (YYYY-MM-DD), apikey
-Response : JSON list of {symbol, date, open, high, low, close, volume, change, changePercent, vwap}
-
-The untouched response data is stored in data/raw_data.csv *before* any cleaning.
-"""
 from __future__ import annotations
 
 import logging
@@ -41,7 +33,6 @@ def _session() -> requests.Session:
 
 
 def _mask(text: str) -> str:
-    """Never leak the API key into logs / exception messages."""
     key = SETTINGS.fmp_api_key
     return text.replace(key, "***") if key else text
 

@@ -19,7 +19,6 @@ def admin_client() -> AdminClient:
 
 
 def ensure_broker_and_topic() -> dict:
-    """Fail fast if the broker is unreachable; create the topic if it does not exist yet."""
     admin = admin_client()
     try:
         metadata = admin.list_topics(timeout=10)

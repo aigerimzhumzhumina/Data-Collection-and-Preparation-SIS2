@@ -1,4 +1,3 @@
-"""Tiny helper that collects per-stage counters into data/pipeline_report.json (used for stage 7 verification)."""
 from __future__ import annotations
 
 import json

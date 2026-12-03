@@ -1,13 +1,3 @@
-"""Stage 2b - Kafka Consumer.
-
-Reads the messages published by the producer (same run_id), deserialises the JSON and stores them in
-data/consumed_data.jsonl.
-
-Termination conditions (so the pipeline always finishes):
-  1. the number of messages announced in data/kafka_manifest.json has been consumed, OR
-  2. no new message arrived for CONSUMER_IDLE_TIMEOUT seconds, OR
-  3. CONSUMER_MAX_RUNTIME seconds have passed.
-"""
 from __future__ import annotations
 
 import json

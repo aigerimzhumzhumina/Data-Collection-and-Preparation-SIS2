@@ -1,13 +1,3 @@
-"""Stage 2a - Kafka Producer.
-
-Reads data/raw_data.csv and publishes every record as a JSON message to the Kafka topic.
-Message key   = ticker symbol (all records of a ticker go to one partition, in order)
-Message value = JSON object (UTF-8)
-Header        = run_id, so the consumer can ignore messages left in the topic by previous runs.
-
-To demonstrate Pandera validation, three deliberately invalid TEST records are appended to the stream.
-They are marked with "is_test_record": true and are excluded from the final dataset by the validator.
-"""
 from __future__ import annotations
 
 import argparse
@@ -29,20 +19,15 @@ log = logging.getLogger("producer")
 
 
 def build_test_records() -> list[dict]:
-    """Three clearly identified invalid records (each breaks several rules)."""
     base = {"change": 0.0, "changePercent": 0.0, "vwap": 100.0, "is_test_record": True}
     return [
-        # 1) negative close + negative volume
         {**base, "symbol": "AAPL", "date": "2099-01-04", "open": 100.0, "high": 105.0, "low": 95.0, "close": -50.0, "volume": -1000},
-        # 2) high < low  (impossible price range)
         {**base, "symbol": "MSFT", "date": "2099-01-05", "open": 200.0, "high": 190.0, "low": 210.0, "close": 200.0, "volume": 5_000_000},
-        # 3) unknown ticker + malformed date + missing close
         {**base, "symbol": "FAKE", "date": "not-a-date", "open": 10.0, "high": 12.0, "low": 9.0, "close": None, "volume": 1000},
     ]
 
 
 def _clean_value(v):
-    """JSON has no NaN: turn NaN/NaT into None, numpy scalars into native Python."""
     if v is None:
         return None
     if isinstance(v, float) and math.isnan(v):

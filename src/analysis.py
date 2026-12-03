@@ -1,11 +1,3 @@
-"""Stage 6 - exploratory data analysis and visualisation (reads from SQLite, not from CSV).
-
-Research question: is higher trading volume associated with higher price volatility for AAPL, MSFT, NVDA, AMZN, GOOGL?
-
-Volatility proxies : abs_return (|daily log return|, %), intraday_range_pct ((high-low)/close, %), volatility_20d
-Volume measures    : log_rel_volume (log of volume / mean volume of previous 20 days), volume_zscore
-Outputs            : figures/*.png, data/eda_*.csv, docs/eda_findings.md
-"""
 from __future__ import annotations
 
 import logging
@@ -55,7 +47,6 @@ def correlations(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def lagged_correlations(df: pd.DataFrame) -> pd.DataFrame:
-    """corr(log_rel_volume at day t, intraday range at day t+k). k>0: volume leads, k<0: volatility leads."""
     out = {}
     for symbol, g in df.groupby("symbol"):
         g = g.sort_values("trade_date")
@@ -119,7 +110,6 @@ def make_figures(df: pd.DataFrame, corr: pd.DataFrame, lagged: pd.DataFrame, qui
     p = FIGURES_DIR / "fig4_timeseries_volume_vs_volatility.png"
     fig.savefig(p, dpi=150, bbox_inches="tight"); plt.close(fig); paths.append(p.name)
 
-    # Fig 5 - lead/lag heatmap
     fig, ax = plt.subplots(figsize=(8, 3.8))
     sns.heatmap(lagged, annot=True, fmt=".2f", cmap="vlag", center=0, ax=ax, cbar_kws={"label": "Spearman rho"})
     ax.set_title("Fig. 5  Volume(t) vs intraday range(t+k): k<0 volatility leads, k>0 volume leads")

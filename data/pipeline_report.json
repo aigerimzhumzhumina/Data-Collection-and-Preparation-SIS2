@@ -11,10 +11,10 @@
     "failed_symbols": {},
     "date_from": "2023-11-27",
     "date_to": "2026-11-24",
-    "updated_at": "2026-11-27T10:00:36"
+    "updated_at": "2026-12-03T10:53:51"
   },
   "produce": {
-    "run_id": "fbb833c75367",
+    "run_id": "84aa08cf7cae",
     "topic": "stock_prices",
     "attempted": 3763,
     "published": 3763,
@@ -28,16 +28,16 @@
       "partitions": 3,
       "broker_count": 1
     },
-    "finished_at": "2026-11-27T10:00:37",
-    "updated_at": "2026-11-27T10:00:37"
+    "finished_at": "2026-12-03T10:53:53",
+    "updated_at": "2026-12-03T10:53:53"
   },
   "consume": {
-    "run_id": "fbb833c75367",
+    "run_id": "84aa08cf7cae",
     "topic": "stock_prices",
     "expected": 3763,
     "consumed": 3763,
     "malformed": 0,
-    "skipped_from_other_runs": 7526,
+    "skipped_from_other_runs": 15052,
     "kafka_errors": 0,
     "stop_reason": "all expected messages consumed",
     "broker": {
@@ -46,8 +46,8 @@
       "partitions": 3,
       "broker_count": 1
     },
-    "finished_at": "2026-11-27T10:00:37",
-    "updated_at": "2026-11-27T10:00:37"
+    "finished_at": "2026-12-03T10:53:54",
+    "updated_at": "2026-12-03T10:53:54"
   },
   "validate": {
     "received": 3763,
@@ -57,7 +57,7 @@
     "test_records_detected": 3,
     "invalid_real_records": 0,
     "invalid_handling": "rejected records are quarantined in data/invalid_records.csv and excluded from cleaning",
-    "updated_at": "2026-11-27T10:00:37"
+    "updated_at": "2026-12-03T10:53:54"
   },
   "clean": {
     "input_rows": 3760,
@@ -72,18 +72,18 @@
       37,
       6
     ],
-    "updated_at": "2026-11-27T10:00:38"
+    "updated_at": "2026-12-03T10:53:54"
   },
   "load": {
     "processed_records": 3760,
     "stored_records": 3760,
     "first_load": {
       "rows_processed": 3760,
-      "rows_before": 3765,
+      "rows_before": 3760,
       "rows_after": 3760,
       "inserted": 0,
-      "updated": 3756,
-      "pruned_stale": 5,
+      "updated": 0,
+      "pruned_stale": 0,
       "checksum": "2fb09a7d7175ebd0e1047d558f2dd163fdde49cc0526128e2a61d07347482d99"
     },
     "second_load": {
@@ -98,7 +98,7 @@
     "duplicate_keys": 0,
     "idempotent": true,
     "db_path": "/Users/aigerim/Documents/Data Collection and Preparation/SIS2/project/data/output.db",
-    "updated_at": "2026-11-27T10:00:38"
+    "updated_at": "2026-12-03T10:53:54"
   },
   "analysis": {
     "rows_analysed": 3760,
@@ -110,6 +110,6 @@
       "fig5_lead_lag_heatmap.png"
     ],
     "findings_file": "docs/eda_findings.md",
-    "updated_at": "2026-11-27T10:00:39"
+    "updated_at": "2026-12-03T10:53:56"
   }
 }

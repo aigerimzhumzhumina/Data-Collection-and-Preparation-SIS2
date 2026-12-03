@@ -1,18 +1,3 @@
-"""Stage 3 - data validation with Pandera.
-
-Input : data/consumed_data.jsonl   (what actually came out of Kafka)
-Output: data/valid_data.csv        (records that passed every rule, test records excluded)
-        data/invalid_records.csv   (rejected records + the rules they broke)
-
-Validation rules
-  R1  types          open/high/low/close/volume must be numeric (checked per cell), volume must be a whole number
-  R2  required       symbol, date, open, high, low, close, volume must not be null
-  R3  allowed values symbol must be one of the configured tickers
-  R4  date           date must be a valid YYYY-MM-DD calendar date, not in the future
-  R5  ranges         prices > 0, volume >= 0
-  R6  consistency    high >= low, high >= open/close, low <= open/close (row-wise, dataframe-level checks)
-  R7  uniqueness     (symbol, date) must be unique (duplicates after the first are rejected)
-"""
 from __future__ import annotations
 
 import logging

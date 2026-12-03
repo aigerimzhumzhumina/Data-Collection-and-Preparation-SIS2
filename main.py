@@ -1,8 +1,3 @@
-"""Run the whole pipeline:  python main.py        (or one stage:  python main.py --stage validate)
-
-Stages (in order): collect -> produce -> consume -> validate -> clean -> load -> analyze -> verify
-The Kafka producer and consumer are also separate scripts:  python -m src.producer  /  python -m src.consumer
-"""
 from __future__ import annotations
 
 import argparse

@@ -1,4 +1,3 @@
-"""Stage 7 - pipeline verification: compares record counts across all stages and explains the differences."""
 from __future__ import annotations
 
 from .config import DOCS_DIR, ensure_dirs

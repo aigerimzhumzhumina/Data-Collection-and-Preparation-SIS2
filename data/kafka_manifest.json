@@ -1,5 +1,5 @@
 {
-  "run_id": "fbb833c75367",
+  "run_id": "84aa08cf7cae",
   "topic": "stock_prices",
   "attempted": 3763,
   "published": 3763,
@@ -13,5 +13,5 @@
     "partitions": 3,
     "broker_count": 1
   },
-  "finished_at": "2026-11-27T10:00:37"
+  "finished_at": "2026-12-03T10:53:53"
 }
